@@ -1,5 +1,5 @@
 import { Page, expect } from '@playwright/test';
-import { ProfileUpdatePage } from '../Page/profile-update-page';
+import { ProfileUpdatePage } from '../Page/profileUpdatepage';
 
 export class ProfileUpdateAction {
   readonly page: Page;
@@ -58,22 +58,15 @@ export class ProfileUpdateAction {
     await this.profileUpdatePage.requestLoanLink.click();
   }
 
-  /**
-   * Returns the first available account ID from the "From account #" dropdown.
-   * Useful when the test doesn't have a specific account ID to use and just
-   * needs a valid, existing account that belongs to the logged-in customer.
-   */
+
+
   async getFirstAvailableAccountId(): Promise<string> {
     const firstOption = this.profileUpdatePage.fromAccountDropdown.locator('option').first();
     const value = await firstOption.getAttribute('value');
     return value ?? '';
   }
 
-  /**
-   * fromAccountId is now optional. If omitted, the dropdown's existing
-   * (already-selected/default) option is used instead of hardcoding an
-   * account number that may not exist for the logged-in customer.
-   */
+ 
   async fillLoanRequestForm(loanAmount: string, downPayment: string, fromAccountId?: string) {
     await this.profileUpdatePage.loanAmountInput.fill(loanAmount);
     await this.profileUpdatePage.downPaymentInput.fill(downPayment);
@@ -92,9 +85,7 @@ export class ProfileUpdateAction {
 
       await this.profileUpdatePage.fromAccountDropdown.selectOption(fromAccountId);
     }
-    // If no fromAccountId is passed, the dropdown keeps its default selected option.
   }
-
   async submitLoanRequest() {
     await this.profileUpdatePage.applyNowButton.click();
   }

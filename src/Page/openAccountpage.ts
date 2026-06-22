@@ -11,7 +11,7 @@ export class OpenAccountPage {
   readonly openAccountResult: Locator;
   readonly newAccountIdLink: Locator;
 
-  // Accounts Overview
+
   readonly accountsOverviewLink: Locator;
   readonly accountsTable: Locator;
 

@@ -1,7 +1,7 @@
 import { Page, expect } from '@playwright/test';
-import { LoginPage } from '../Page/login-page';
+import { LoginPage } from '../Page/loginpage';
 import RegistrationData from '../Testdata/registration.json';
-import { RegistrationAction } from './registration-Action';
+import { RegistrationAction } from './registrationAction';
 
 export class LoginAction {
   readonly page: Page;
@@ -23,45 +23,6 @@ export class LoginAction {
     // Wait for account services page to fully load after login
     await this.page.waitForLoadState('networkidle');
   }
-
-  // async registerAndLogin(firstName: string, lastName: string) {
-  //   // Generate unique credentials
-  //   const uniqueId = Date.now();
-  //   const username = `user_${uniqueId}`;
-  //   const password = `Pass@${uniqueId}`;
-
-  //   // Navigate to registration page
-  //   await this.page.goto(RegistrationData.baseUrl);
-  //   await this.page.waitForLoadState('networkidle');
-
-  //   // Register new account
-  //   const registrationAction = new RegistrationAction(this.page);
-  //   await registrationAction.registerNewCustomer({
-  //     firstName,
-  //     lastName,
-  //     address: '123 Test Street',
-  //     city: 'Test City',
-  //     state: 'TS',
-  //     zipCode: '12345',
-  //     phone: '5551234567',
-  //     ssn: '123456789',
-  //     username,
-  //     password,
-  //   });
-
-  //   await registrationAction.verifyRegistrationSuccess();
-
-  //   // Navigate to login page and login
-  //   await this.page.goto('https://parabank.parasoft.com/parabank/index.htm');
-  //   await this.page.waitForLoadState('load');
-  //   // Wait for login form to be visible
-  //   await expect(this.loginPage.loginUsername).toBeVisible();
-    
-  //   await this.loginWithCredentials(username, password);
-
-  //   return { username, password };
-  // }
-
   async registerAndLogin(firstName: string, lastName: string) {
   const uniqueId = Date.now();
   const username = `user_${uniqueId}`;

@@ -1,5 +1,5 @@
 import { Page, expect } from '@playwright/test';
-import { OpenAccountPage } from '../Page/open-account-page';
+import { OpenAccountPage } from '../Page/openAccountpage';
  
 export class OpenAccountAction {
   readonly page: Page;
@@ -41,7 +41,6 @@ async createNewSavingsAccount(fromAccountId?: string) {
 
   await this.selectFromAccount(fromAccountId);
 
-  // ❗ missing step
   await this.submitOpenAccount();
 }
  

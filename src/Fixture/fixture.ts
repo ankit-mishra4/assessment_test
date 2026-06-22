@@ -1,11 +1,11 @@
 import { test as base, expect } from "@playwright/test";
-import { LoginAction } from "../Action/login-Action";
-import { RegistrationAction } from "../Action/registration-Action";
+import { LoginAction } from "../Action/loginAction";
+import { RegistrationAction } from "../Action/registrationAction";
 import RegistrationData from "../Testdata/registration.json";
-import { OpenAccountAction } from "../Action/open-account-Action";
-import { TransferFundsAction } from "../Action/transfer-funds-Action";
-import { BillPayAction } from "../Action/bill-pay-Action";
-import { ProfileUpdateAction } from "../Action/profile-update-Action";
+import { OpenAccountAction } from "../Action/openAccountAction";
+import { TransferFundsAction } from "../Action/transferfundsAction";
+import { BillPayAction } from "../Action/billAction";
+import { ProfileUpdateAction } from "../Action/profileUpdateAction";
 
 type AppActions = {
     login: LoginAction;

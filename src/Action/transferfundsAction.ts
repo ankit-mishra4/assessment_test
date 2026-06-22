@@ -1,5 +1,5 @@
 import { Page, expect } from '@playwright/test';
-import { TransferFundsPage } from '../Page/transfer-funds-page';
+import { TransferFundsPage } from '../Page/transferfundspage';
 
 export class TransferFundsAction {
   readonly transferFundsPage: TransferFundsPage;
@@ -8,18 +8,38 @@ export class TransferFundsAction {
     this.transferFundsPage = new TransferFundsPage(page);
   }
 
+
+   async waitLikeHuman(ms: number = 800) {
+    await this.transferFundsPage.page.waitForTimeout(ms);
+  }
+
+
+   async safeClick(locator: any) {
+    await locator.waitFor({ state: 'visible' });
+    await this.waitLikeHuman(500);
+    await locator.click();
+    await this.waitLikeHuman(500);
+  }
+
   async openTransferFunds() {
-    await this.transferFundsPage.transferFundsLink.click();
+    await this.safeClick(this.transferFundsPage.transferFundsLink);
   }
 
   async fillForm(amount: string, from: string, to: string) {
+    await this.waitLikeHuman();
+
     await this.transferFundsPage.amountInput.fill(amount);
+    await this.waitLikeHuman(300);
+
     await this.transferFundsPage.fromAccountDropdown.selectOption(from);
+    await this.waitLikeHuman(300);
+
     await this.transferFundsPage.toAccountDropdown.selectOption(to);
+    await this.waitLikeHuman(300);
   }
 
   async submit() {
-    await this.transferFundsPage.transferButton.click();
+    await this.safeClick(this.transferFundsPage.transferButton);
   }
 
   async transfer(amount: string, from: string, to: string) {
@@ -29,6 +49,8 @@ export class TransferFundsAction {
   }
 
   async verifySuccess() {
+    await this.waitLikeHuman();
+
     await expect(this.transferFundsPage.transferCompleteMessage)
       .toHaveText('Transfer Complete!');
   }

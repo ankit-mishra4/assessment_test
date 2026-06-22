@@ -1,5 +1,5 @@
 import { Page, expect } from '@playwright/test';
-import { BillPayPage } from '../Page/bill-pay-page';
+import { BillPayPage } from '../Page/billpage';
 
 export class BillPayAction {
   readonly page: Page;
@@ -63,7 +63,6 @@ export class BillPayAction {
   }
 
   async findTransactionByAmount(amount: string) {
-    // ParaBank Find Transactions supports search by amount tab
     await this.page.getByRole('tab', { name: 'Amount' }).click().catch(() => {});
     await this.page.locator('#amount').fill(amount);
     await this.page.locator('#findByAmount').click();
